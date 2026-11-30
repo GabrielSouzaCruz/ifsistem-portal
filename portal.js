@@ -1,16 +1,7 @@
 'use strict';
 
-/* Portal publico: monta os cards a partir de modulos.json. Modulo inativo vira card sem link. */
-
-/* Copia de modulos.json usada SO quando o index.html e aberto direto do disco (file://), onde o
- * navegador bloqueia o fetch. No site publicado vale sempre o modulos.json. */
-const MODULOS_LOCAL = [
-  {"id": "aproveitamento", "nome": "Aproveitamento de Disciplinas", "descricao": "Solicite e acompanhe o aproveitamento de disciplinas.", "icone": "formatura", "url": "https://aproveitamento-ifsistem.onrender.com/login.html", "ativo": true},
-  {"id": "chaves", "nome": "Salas, Reservas e Chaves", "descricao": "Reserva de salas e controle de chaves.", "icone": "chave", "url": "https://chaves-ifsistem.vercel.app", "ativo": true},
-  {"id": "atendimento", "nome": "Atendimento ao Aluno", "descricao": "Canal de atendimento e protocolos.", "icone": "conversa", "url": "", "ativo": false},
-  {"id": "biblioteca", "nome": "Biblioteca", "descricao": "Acervo, empréstimos e renovações.", "icone": "livro", "url": "", "ativo": false},
-  {"id": "em-breve", "nome": "Em breve", "descricao": "Novos módulos chegando ao IFSISTEM.", "icone": "brilho", "url": "", "ativo": false}
-];
+/* Portal publico: monta os cards a partir de modulos.json (fonte unica). Modulo inativo vira card sem link.
+ * Para testar localmente, sirva a pasta por HTTP (ex.: npx serve), pois file:// bloqueia o fetch. */
 
 /* Desenhos disponiveis para o campo "icone" (traco 24x24). Qualquer outro texto, como um emoji, e mostrado como esta. */
 const ICONES = {
@@ -77,8 +68,7 @@ function grupo(titulo, classe, lista) {
 }
 
 function carregar() {
-    if (location.protocol === 'file:') return Promise.resolve(MODULOS_LOCAL);
-    return fetch('modulos.json').then(r => {
+    return fetch('modulos.json', { cache: 'no-cache' }).then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
     });
@@ -89,5 +79,5 @@ carregar()
         ...grupo('Módulos disponíveis', 'ativos', lista.filter(disponivel)),
         ...grupo('Próximos módulos', 'proximos', lista.filter(m => !disponivel(m)))))
     .catch(() => {
-        document.getElementById('modulos').textContent = 'Não foi possível carregar os módulos.';
+        document.getElementById('modulos').textContent = 'Não foi possível carregar os módulos. Recarregue a página.';
     });
