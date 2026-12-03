@@ -3,5 +3,5 @@
   {"id": "chaves", "nome": "Salas, Reservas e Chaves", "descricao": "Reserva de salas e controle de chaves.", "icone": "chave", "url": "https://chaves-ifsistem.vercel.app", "ativo": true},
   {"id": "atendimento", "nome": "Atendimento ao Aluno", "descricao": "Canal de atendimento e protocolos.", "icone": "conversa", "url": "https://atendimentoalunofrontend.vercel.app", "ativo": true},
   {"id": "biblioteca", "nome": "Biblioteca", "descricao": "Acervo, empréstimos e renovações.", "icone": "livro", "url": "", "ativo": false},
-  {"id": "em-breve", "nome": "Em breve", "descricao": "Novos módulos chegando ao IFSISTEM.", "icone": "brilho", "url": "", "ativo": false}
+  {"id": "documentos", "nome": "Solicitação de Documentos Acadêmicos", "descricao": "Peça declarações, históricos e outros documentos à secretaria.", "icone": "documento", "url": "https://frontend-documentos-academicos-ifco.vercel.app", "ativo": true}
 ]
