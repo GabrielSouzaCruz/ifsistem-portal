@@ -40,7 +40,9 @@ function icone(nome) {
     return i;
 }
 
-const LIMITE_MS = 90000;
+const LIMITE_MS = 4 * 60 * 1000;
+const INTERVALO_MS = 15000;
+const AJUDA = 'O serviço pode estar iniciando. Tente acessar mesmo assim.';
 const estados = new Map(); // healthUrl -> 'carregando' | 'online' | 'indisponivel'
 const ouvintes = new Map(); // healthUrl -> [funcoes]
 
@@ -49,6 +51,7 @@ function aplicar(span, estado) {
     span.className = 'status status-' + estado;
     span.replaceChildren(...(estado === 'carregando' ? [el('i', 'spinner')] : []), document.createTextNode(rotulo));
     span.setAttribute('aria-label', 'Status do serviço: ' + rotulo);
+    if (estado === 'indisponivel') span.title = AJUDA; else span.removeAttribute('title');
 }
 
 function selo(url) {
@@ -65,16 +68,23 @@ function definir(url, estado) {
     (ouvintes.get(url) || []).forEach(f => f(estado));
 }
 
-/* Pre-aquecimento: acorda os servicos (Render dorme) sem bloquear a tela. no-cors: so importa que a resposta volte. */
+/* Pre-aquecimento: acorda os servicos (Render dorme) sem bloquear a tela. no-cors: qualquer resposta, mesmo opaca, conta como Online.
+ * Se a chamada falhar, tenta de novo a cada 15 s; so depois de 4 min sem resposta vira "Indisponivel". */
 function aquecer(url) {
     if (!url || estados.has(url)) return;
     estados.set(url, 'carregando');
+    const inicio = Date.now();
     const ctl = new AbortController();
-    const t = setTimeout(() => { ctl.abort(); definir(url, 'indisponivel'); }, LIMITE_MS);
-    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
-        .then(() => definir(url, 'online'))
-        .catch(() => definir(url, 'indisponivel'))
-        .finally(() => clearTimeout(t));
+    const fim = setTimeout(() => { ctl.abort(); definir(url, 'indisponivel'); }, LIMITE_MS);
+    const tentar = () => {
+        if (estados.get(url) !== 'carregando') return;
+        fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+            .then(() => { clearTimeout(fim); definir(url, 'online'); })
+            .catch(() => {
+                if (Date.now() - inicio < LIMITE_MS) setTimeout(tentar, INTERVALO_MS);
+            });
+    };
+    tentar();
 }
 
 const disponivel = m => Boolean(m.ativo && m.url);

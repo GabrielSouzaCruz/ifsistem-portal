@@ -62,9 +62,9 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
 .portal-topo h1 { position: relative; color: #fff; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
 .portal-topo h1 span { display: block; margin-top: .4rem; font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 600; letter-spacing: 0; color: var(--menta); }
 .marca-portal { display: flex; align-items: center; gap: .85rem; }
-.marca-portal .selo-logo { display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; background: #fff; }
-.marca-portal .selo-logo img { display: block; width: 50px; height: 50px; }
-.marca-nome { font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
+.marca-portal .selo-logo { display: grid; place-items: center; width: 84px; height: 84px; flex-shrink: 0; border-radius: 20px; background: #fff; }
+.marca-portal .selo-logo img { display: block; width: 66px; height: 66px; }
+.marca-nome { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; letter-spacing: -.02em; }
 .portal-topo h1 .marca-nome span { display: inline; margin: 0; font-size: inherit; font-weight: inherit; color: #86EFAC; }
 .portal-sub { position: relative; margin: .75rem 0 0; max-width: 34rem; font-family: var(--fonte-titulo); font-size: clamp(1rem, 2.8vw, 1.25rem); font-weight: 600; color: var(--menta); overflow-wrap: anywhere; }
 .portal-intro { position: relative; margin: 1rem 0 0; font-size: 1.0625rem; color: rgba(255, 255, 255, .9); }
