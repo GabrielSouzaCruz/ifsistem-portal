@@ -42,47 +42,18 @@ function icone(nome) {
 
 const LIMITE_MS = 4 * 60 * 1000;
 const INTERVALO_MS = 15000;
-const AJUDA = 'O serviço pode estar iniciando. Tente acessar mesmo assim.';
-const estados = new Map(); // healthUrl -> 'carregando' | 'online' | 'indisponivel'
-const ouvintes = new Map(); // healthUrl -> [funcoes]
+const iniciados = new Set();
 
-function aplicar(span, estado) {
-    const rotulo = { carregando: 'Iniciando…', online: 'Online', indisponivel: 'Indisponível' }[estado];
-    span.className = 'status status-' + estado;
-    span.replaceChildren(...(estado === 'carregando' ? [el('i', 'spinner')] : []), document.createTextNode(rotulo));
-    span.setAttribute('aria-label', 'Status do serviço: ' + rotulo);
-    if (estado === 'indisponivel') span.title = AJUDA; else span.removeAttribute('title');
-}
-
-function selo(url) {
-    const s = el('span');
-    s.setAttribute('role', 'status');
-    aplicar(s, estados.get(url) || 'carregando');
-    if (!ouvintes.has(url)) ouvintes.set(url, []);
-    ouvintes.get(url).push(e => aplicar(s, e));
-    return s;
-}
-
-function definir(url, estado) {
-    estados.set(url, estado);
-    (ouvintes.get(url) || []).forEach(f => f(estado));
-}
-
-/* Pre-aquecimento: acorda os servicos (Render dorme) sem bloquear a tela. no-cors: qualquer resposta, mesmo opaca, conta como Online.
- * Se a chamada falhar, tenta de novo a cada 15 s; so depois de 4 min sem resposta vira "Indisponivel". */
+/* Pre-aquecimento: acorda os servicos (Render dorme) sem bloquear a tela. no-cors: qualquer resposta, mesmo opaca, basta.
+ * Silencioso (sem selo): se a chamada falhar, tenta de novo a cada 15 s por ate 4 min; para na primeira resposta. */
 function aquecer(url) {
-    if (!url || estados.has(url)) return;
-    estados.set(url, 'carregando');
+    if (!url || iniciados.has(url)) return;
+    iniciados.add(url);
     const inicio = Date.now();
-    const ctl = new AbortController();
-    const fim = setTimeout(() => { ctl.abort(); definir(url, 'indisponivel'); }, LIMITE_MS);
     const tentar = () => {
-        if (estados.get(url) !== 'carregando') return;
-        fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
-            .then(() => { clearTimeout(fim); definir(url, 'online'); })
-            .catch(() => {
-                if (Date.now() - inicio < LIMITE_MS) setTimeout(tentar, INTERVALO_MS);
-            });
+        fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(() => {
+            if (Date.now() - inicio < LIMITE_MS) setTimeout(tentar, INTERVALO_MS);
+        });
     };
     tentar();
 }
@@ -94,7 +65,6 @@ function card(m) {
     c.appendChild(icone(m.icone));
     c.appendChild(el('h3', null, m.nome));
     c.appendChild(el('p', null, m.descricao));
-    if (disponivel(m) && m.healthUrl) c.appendChild(selo(m.healthUrl));
     if (disponivel(m)) {
         const a = el('a', 'btn', 'Acessar');
         a.href = m.url; // sem target: abre sempre na mesma aba

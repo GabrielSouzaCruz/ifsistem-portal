@@ -7,6 +7,9 @@ Site estático (HTML, CSS e JavaScript), sem build e sem dependências.
 
 Edite o `modulos.json` e acrescente um item à lista `modulos` (`servicosBase` lista serviços compartilhados, como o auth, que também são pré-aquecidos):
 
+> **Pré-aquecimento:** ao carregar, o portal acorda em segundo plano os serviços de `servicosBase` e os `healthUrl` dos módulos (`fetch` `no-cors`; se falhar, repete a cada 15 s por até 4 min e para na primeira resposta). O portal **não mostra status** nos cards; o botão Acessar nunca depende dessas chamadas.
+
+
 ```json
 {"id": "meu-modulo", "nome": "Nome do módulo", "descricao": "O que ele faz.", "icone": "livro", "url": "https://exemplo.onrender.com/login.html", "ativo": true}
 ```
@@ -18,7 +21,7 @@ Edite o `modulos.json` e acrescente um item à lista `modulos` (`servicosBase` l
 | `descricao` | texto curto abaixo do título |
 | `icone` | um desenho pronto (`formatura`, `chave`, `conversa`, `livro`, `brilho`) ou um emoji |
 | `url` | endereço completo do módulo (abre na mesma aba) |
-| `healthUrl` | opcional: endereço `/health` do serviço, chamado ao abrir a página para acordá-lo e mostrar o selo "Iniciando… / Online / Indisponível" (vazio = sem selo) |
+| `healthUrl` | opcional: endereço `/health` do serviço. Ao abrir a página, o portal o chama em segundo plano para acordá-lo (vazio = não chama) |
 | `ativo` | `true` mostra o botão **Acessar**; `false` mostra o card menor, em "Próximos módulos", com o selo "Em breve" |
 
 Para liberar um módulo que já está na lista, preencha a `url` e troque `ativo` para `true`.
