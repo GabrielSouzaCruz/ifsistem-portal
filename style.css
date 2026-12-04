@@ -61,12 +61,12 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
 .portal-topo .portal-largura { position: relative; padding-top: 3rem; padding-bottom: 3rem; }
 .portal-topo h1 { position: relative; color: #fff; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
 .portal-topo h1 span { display: block; margin-top: .4rem; font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 600; letter-spacing: 0; color: var(--menta); }
-.marca-portal { display: flex; align-items: center; gap: .85rem; }
-.marca-portal .selo-logo { display: grid; place-items: center; width: 84px; height: 84px; flex-shrink: 0; border-radius: 20px; background: #fff; }
-.marca-portal .selo-logo img { display: block; width: 66px; height: 66px; }
-.marca-nome { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; letter-spacing: -.02em; }
+.marca-portal { display: flex; align-items: center; gap: 1rem; }
+.marca-portal .selo-logo { display: grid; place-items: center; width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; background: #fff; }
+.marca-portal .selo-logo img { display: block; width: 58px; height: 58px; }
+.portal-topo h1 .marca-nome { display: inline; margin: 0; color: #fff; font-family: var(--fonte-titulo); font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
 .portal-topo h1 .marca-nome span { display: inline; margin: 0; font-size: inherit; font-weight: inherit; color: #86EFAC; }
-.portal-sub { position: relative; margin: .75rem 0 0; max-width: 34rem; font-family: var(--fonte-titulo); font-size: clamp(1rem, 2.8vw, 1.25rem); font-weight: 600; color: var(--menta); overflow-wrap: anywhere; }
+.portal-sub { position: relative; margin: .9rem 0 0; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 600; color: var(--menta); overflow-wrap: anywhere; }
 .portal-intro { position: relative; margin: 1rem 0 0; font-size: 1.0625rem; color: rgba(255, 255, 255, .9); }
 .portal-arte { position: absolute; right: 1.5rem; top: 50%; width: 374px; transform: translateY(-50%); }
 
@@ -153,8 +153,10 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
     .portal-conteudo { padding-top: 1.75rem; padding-bottom: 2rem; }
     .portal-grade { gap: 1rem; }
     .portal-grade.ativos > .modulo { flex-basis: 100%; }
-    .marca-portal .selo-logo { width: 52px; height: 52px; }
-    .marca-portal .selo-logo img { width: 40px; height: 40px; }
+    .marca-portal .selo-logo { width: 56px; height: 56px; border-radius: 14px; }
+    .marca-portal .selo-logo img { width: 44px; height: 44px; }
+    .portal-topo h1 .marca-nome { font-size: 32px; }
+    .portal-sub { font-size: 16px; }
     .modulo { column-gap: 1rem; padding: 1.25rem; }
     .modulo h3 { font-size: 1.125rem; }
     .modulo-icone { width: 52px; height: 52px; border-radius: var(--raio-peq); }
