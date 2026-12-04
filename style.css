@@ -1,4 +1,4 @@
-/* Portal IFSISTEM. Fontes locais (fonts/, licenca SIL OFL 1.1), variaveis, subconjunto latin. */
+/* Portal IF Conect. Fontes locais (fonts/, licenca SIL OFL 1.1), variaveis, subconjunto latin. */
 @font-face {
     font-family: "Inter";
     font-style: normal;
@@ -61,6 +61,12 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
 .portal-topo .portal-largura { position: relative; padding-top: 3rem; padding-bottom: 3rem; }
 .portal-topo h1 { position: relative; color: #fff; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
 .portal-topo h1 span { display: block; margin-top: .4rem; font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 600; letter-spacing: 0; color: var(--menta); }
+.marca-portal { display: flex; align-items: center; gap: .85rem; }
+.marca-portal .selo-logo { display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; background: #fff; }
+.marca-portal .selo-logo img { display: block; width: 50px; height: 50px; }
+.marca-nome { font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; letter-spacing: -.02em; }
+.portal-topo h1 .marca-nome span { display: inline; margin: 0; font-size: inherit; font-weight: inherit; color: #86EFAC; }
+.portal-sub { position: relative; margin: .75rem 0 0; max-width: 34rem; font-family: var(--fonte-titulo); font-size: clamp(1rem, 2.8vw, 1.25rem); font-weight: 600; color: var(--menta); overflow-wrap: anywhere; }
 .portal-intro { position: relative; margin: 1rem 0 0; font-size: 1.0625rem; color: rgba(255, 255, 255, .9); }
 .portal-arte { position: absolute; right: 1.5rem; top: 50%; width: 374px; transform: translateY(-50%); }
 
@@ -69,7 +75,8 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
 .grupo + .grupo { margin-top: 2.25rem; }
 .grupo h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; }
 .portal-grade { display: grid; gap: 1.25rem; }
-.portal-grade.ativos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr)); }
+.portal-grade.ativos { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+.portal-grade.ativos > .modulo { flex: 0 0 calc((100% - 2.5rem) / 3); min-width: 0; }
 .portal-grade.proximos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 
 /* Card de modulo disponivel: a area toda e clicavel */
@@ -77,7 +84,7 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
     position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto auto;
     column-gap: 1.25rem;
     padding: 1.75rem;
     background: var(--superficie);
@@ -88,10 +95,12 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
     transition: transform .18s ease, box-shadow .18s ease;
 }
 .modulo > :not(.modulo-icone) { grid-column: 2; }
-.modulo h3 { font-size: 1.25rem; font-weight: 700; }
+.modulo h3 { font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; }
+.modulo p { overflow-wrap: anywhere; }
 .modulo p { margin: .4rem 0 1.25rem; color: var(--texto-sec); }
 .modulo-icone {
     grid-row: 1 / span 3;
+    align-self: start;
     display: grid; place-items: center;
     width: 64px; height: 64px; border-radius: var(--raio);
     background: var(--verde-acao); color: #fff;
@@ -100,6 +109,13 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
 svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .modulo-icone svg { width: 34px; height: 34px; }
 
+.modulo > .btn, .modulo > .selo-breve { margin-top: auto; }
+.status { justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .9rem; padding: .15rem .65rem; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status-carregando { background: #E5E7EB; color: #374151; }
+.status-online { background: #DCFCE7; color: #166534; }
+.status-indisponivel { background: #FEE2E2; color: #991B1B; }
+.spinner { width: 10px; height: 10px; border: 2px solid #9CA3AF; border-top-color: #374151; border-radius: 50%; animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
 .btn {
     justify-self: start;
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -111,7 +127,7 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
 .btn svg { width: 18px; height: 18px; transition: transform .18s ease; }
 .btn svg path { stroke-width: 2.2; }
 .btn::after { content: ""; position: absolute; inset: -4px 0 0; border-radius: var(--raio); }
-.btn:focus-visible { outline: none; }
+.btn:focus-visible { outline: 3px solid var(--verde-floresta); outline-offset: 3px; }
 .btn:focus-visible::after { outline: 3px solid var(--verde-acao); outline-offset: 3px; }
 .modulo:not(.inativo):hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20, 83, 45, .08), 0 18px 36px -10px rgba(20, 83, 45, .28); }
 .modulo:hover .btn, .btn:focus-visible { background: var(--verde-hover); }
@@ -127,6 +143,7 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
 
 .rodape { padding: 1.25rem 0; background: var(--verde-floresta); color: rgba(255, 255, 255, .85); font-size: 14px; }
 
+@media (max-width: 1000px) { .portal-grade.ativos > .modulo { flex-basis: calc((100% - 1.25rem) / 2); } }
 @media (max-width: 900px) { .portal-arte { right: -120px; opacity: .6; } }
 @media (max-width: 600px) {
     .portal-largura { padding-left: 1rem; padding-right: 1rem; }
@@ -135,6 +152,9 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
     .portal-arte { display: none; }
     .portal-conteudo { padding-top: 1.75rem; padding-bottom: 2rem; }
     .portal-grade { gap: 1rem; }
+    .portal-grade.ativos > .modulo { flex-basis: 100%; }
+    .marca-portal .selo-logo { width: 52px; height: 52px; }
+    .marca-portal .selo-logo img { width: 40px; height: 40px; }
     .modulo { column-gap: 1rem; padding: 1.25rem; }
     .modulo h3 { font-size: 1.125rem; }
     .modulo-icone { width: 52px; height: 52px; border-radius: var(--raio-peq); }
@@ -142,5 +162,6 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
 }
 @media (prefers-reduced-motion: reduce) {
     .modulo, .btn, .btn svg { transition: none; }
+    .spinner { animation-duration: 2.4s; }
     .modulo:not(.inativo):hover, .modulo:hover .btn svg { transform: none; }
 }

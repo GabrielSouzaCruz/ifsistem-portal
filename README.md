@@ -1,11 +1,11 @@
-# IFSISTEM — Portal
+# IF Conect — Portal
 
-Página de entrada do IFSISTEM: mostra um card para cada módulo e leva ao sistema correspondente.
+Página de entrada do IF Conect: mostra um card para cada módulo e leva ao sistema correspondente.
 Site estático (HTML, CSS e JavaScript), sem build e sem dependências.
 
 ## Incluir um módulo novo
 
-Edite o `modulos.json` e acrescente um item à lista:
+Edite o `modulos.json` e acrescente um item à lista `modulos` (`servicosBase` lista serviços compartilhados, como o auth, que também são pré-aquecidos):
 
 ```json
 {"id": "meu-modulo", "nome": "Nome do módulo", "descricao": "O que ele faz.", "icone": "livro", "url": "https://exemplo.onrender.com/login.html", "ativo": true}
@@ -18,6 +18,7 @@ Edite o `modulos.json` e acrescente um item à lista:
 | `descricao` | texto curto abaixo do título |
 | `icone` | um desenho pronto (`formatura`, `chave`, `conversa`, `livro`, `brilho`) ou um emoji |
 | `url` | endereço completo do módulo (abre na mesma aba) |
+| `healthUrl` | opcional: endereço `/health` do serviço, chamado ao abrir a página para acordá-lo e mostrar o selo "Iniciando… / Online / Indisponível" (vazio = sem selo) |
 | `ativo` | `true` mostra o botão **Acessar**; `false` mostra o card menor, em "Próximos módulos", com o selo "Em breve" |
 
 Para liberar um módulo que já está na lista, preencha a `url` e troque `ativo` para `true`.

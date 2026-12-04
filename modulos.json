@@ -1,7 +1,10 @@
-[
-  {"id": "aproveitamento", "nome": "Aproveitamento de Disciplinas", "descricao": "Solicite e acompanhe o aproveitamento de disciplinas.", "icone": "formatura", "url": "https://aproveitamento-ifsistem.onrender.com/login.html", "ativo": true},
-  {"id": "chaves", "nome": "Salas, Reservas e Chaves", "descricao": "Reserva de salas e controle de chaves.", "icone": "chave", "url": "https://chaves-ifsistem.vercel.app", "ativo": true},
-  {"id": "atendimento", "nome": "Atendimento ao Aluno", "descricao": "Canal de atendimento e protocolos.", "icone": "conversa", "url": "https://atendimentoalunofrontend.vercel.app", "ativo": true},
-  {"id": "biblioteca", "nome": "Biblioteca", "descricao": "Acervo, empréstimos e renovações.", "icone": "livro", "url": "https://bibliote-frontend-6lz1.vercel.app", "ativo": true},
-  {"id": "documentos", "nome": "Solicitação de Documentos Acadêmicos", "descricao": "Peça declarações, históricos e outros documentos à secretaria.", "icone": "documento", "url": "https://frontend-documentos-academicos-ifco.vercel.app", "ativo": true}
-]
+{
+  "servicosBase": ["https://ifsistem-auth.onrender.com/health"],
+  "modulos": [
+    {"id": "aproveitamento", "nome": "Aproveitamento de Disciplinas", "descricao": "Solicite e acompanhe o aproveitamento de disciplinas.", "icone": "formatura", "url": "https://aproveitamento-ifsistem.onrender.com/login.html", "ativo": true, "healthUrl": "https://aproveitamento-ifsistem.onrender.com/health"},
+    {"id": "chaves", "nome": "Salas, Reservas e Chaves", "descricao": "Reserva de salas e controle de chaves.", "icone": "chave", "url": "https://chaves-ifsistem.vercel.app", "ativo": true, "healthUrl": ""},
+    {"id": "atendimento", "nome": "Atendimento ao Aluno", "descricao": "Canal de atendimento e protocolos.", "icone": "conversa", "url": "https://atendimentoalunofrontend.vercel.app", "ativo": true, "healthUrl": ""},
+    {"id": "biblioteca", "nome": "Biblioteca", "descricao": "Acervo, empréstimos e renovações.", "icone": "livro", "url": "https://bibliote-frontend-6lz1.vercel.app", "ativo": true, "healthUrl": ""},
+    {"id": "documentos", "nome": "Solicitação de Documentos Acadêmicos", "descricao": "Peça declarações, históricos e outros documentos à secretaria.", "icone": "documento", "url": "https://frontend-documentos-academicos-ifco.vercel.app", "ativo": true, "healthUrl": "https://secretaria-ifconect.onrender.com/health"}
+  ]
+}
