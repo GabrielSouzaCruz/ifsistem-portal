@@ -6,9 +6,33 @@
     <title>IF Conect — Sistema Integrado</title>
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="style.css">
+    <!-- Liga a animacao de entrada das secoes so quando ha suporte e o usuario nao pediu menos movimento -->
+    <script>
+        if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches)
+            document.documentElement.classList.add('js-anima');
+    </script>
 </head>
 <body class="portal">
-<header class="portal-topo">
+<!-- Os textos vêm do conteudo.json (atributo data-texto = caminho dentro do arquivo); os cards vêm do modulos.json -->
+<nav class="menu" id="menu" aria-label="Principal">
+    <div class="portal-largura menu-barra">
+        <a class="menu-marca" href="#topo">
+            <span class="selo-logo"><img src="img/logo-simbolo.png" alt="" width="30" height="30"></span>
+            <span>IF <span class="menu-marca-destaque">Conect</span></span>
+        </a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Menu">
+            <svg class="icone-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            <svg class="icone-fechar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+        <ul class="menu-links" id="menu-links">
+            <li><a href="#sobre" data-texto="menu.sobre"></a></li>
+            <li><a href="#como-funciona" data-texto="menu.comoFunciona"></a></li>
+            <li><a href="#modulos" data-texto="menu.modulos"></a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="portal-topo abertura" id="topo">
     <div class="portal-largura">
         <svg class="portal-arte" viewBox="0 0 374 246" aria-hidden="true">
             <rect x="0" y="128" width="54" height="54" rx="12" fill="#fff" fill-opacity="0.06"/>
@@ -28,16 +52,64 @@
             <rect x="320" y="192" width="54" height="54" rx="12" fill="#fff" fill-opacity="0.1"/>
             <circle cx="283" cy="155" r="27" fill="#CD191E"/>
         </svg>
-        <h1 class="marca-portal" aria-label="IF Conect">
-            <span class="selo-logo"><img src="img/logo-simbolo.png" alt="" width="56" height="56"></span>
-            <span class="marca-nome" aria-hidden="true">IF <span>Conect</span></span>
-        </h1>
-        <p class="portal-sub">Sistema Integrado do IF Sul de Minas — Campus Machado</p>
-        <p class="portal-intro">Escolha o módulo que deseja acessar.</p>
+        <p class="marca-portal">
+            <span class="selo-logo"><img src="img/logo-simbolo.png" alt="" width="74" height="74"></span>
+            <span class="marca-nome">IF <span>Conect</span></span>
+        </p>
+        <h1 data-texto="abertura.titulo"></h1>
+        <p class="portal-sub" data-texto="abertura.subtitulo"></p>
+        <div class="abertura-acoes">
+            <a class="cta cta-primario" href="#modulos" data-texto="abertura.botaoPrincipal"></a>
+            <a class="cta cta-secundario" href="#como-funciona" data-texto="abertura.botaoSecundario"></a>
+        </div>
     </div>
 </header>
-<main id="modulos" class="portal-conteudo portal-largura" aria-live="polite"></main>
-<footer class="rodape"><div class="portal-largura">IF Conect · Sistema Integrado</div></footer>
+
+<main>
+    <section id="sobre" class="secao secao-branca revelar" aria-labelledby="sobre-titulo">
+        <div class="portal-largura">
+            <h2 class="secao-titulo" id="sobre-titulo" data-texto="sobre.titulo"></h2>
+            <p class="sobre-texto" data-texto="sobre.texto"></p>
+        </div>
+    </section>
+
+    <section id="destaques" class="secao secao-clara revelar" aria-labelledby="destaques-titulo">
+        <div class="portal-largura">
+            <h2 class="secao-titulo" id="destaques-titulo" data-texto="destaques.titulo"></h2>
+            <ul class="destaques-grade" id="destaques-lista" role="list"></ul>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="secao secao-branca revelar" aria-labelledby="como-funciona-titulo">
+        <div class="portal-largura">
+            <h2 class="secao-titulo" id="como-funciona-titulo" data-texto="comoFunciona.titulo"></h2>
+            <ol class="passos" id="passos-lista" role="list"></ol>
+        </div>
+    </section>
+
+    <section id="modulos" class="secao secao-clara revelar" aria-labelledby="modulos-titulo">
+        <div class="portal-largura">
+            <h2 class="secao-titulo" id="modulos-titulo" data-texto="modulos.titulo"></h2>
+            <div id="modulos-lista" class="modulos-lista" aria-live="polite"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="portal-largura">
+        <div class="rodape-grade">
+            <div>
+                <p class="rodape-marca">IF <span>Conect</span></p>
+                <p class="rodape-instituicao" data-texto="rodape.instituicao"></p>
+            </div>
+            <div class="rodape-creditos">
+                <h2 data-texto="rodape.titulo"></h2>
+                <dl class="creditos" id="creditos-lista"></dl>
+            </div>
+        </div>
+        <p class="rodape-base" data-texto="rodape.assinatura"></p>
+    </div>
+</footer>
 <script src="portal.js"></script>
 </body>
 </html>

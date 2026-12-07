@@ -1,7 +1,38 @@
 # IF Conect — Portal
 
-Página de entrada do IF Conect: mostra um card para cada módulo e leva ao sistema correspondente.
+Página de apresentação e entrada do IF Conect: abertura, "O que é", destaques, "Como funciona", os cards dos módulos
+(que levam a cada sistema) e o rodapé com os créditos.
 Site estático (HTML, CSS e JavaScript), sem build e sem dependências.
+
+Dois arquivos guardam o que aparece na tela, e nenhum dos dois exige mexer em código:
+
+- `conteudo.json`: todos os textos da apresentação (títulos, parágrafos, destaques, passos, menu e créditos).
+- `modulos.json`: os cards dos módulos.
+
+## Editar os textos (`conteudo.json`)
+
+Troque o texto entre aspas e mantenha os nomes dos campos, à esquerda dos dois-pontos. O que cada bloco controla:
+
+| Bloco | O que aparece |
+|---|---|
+| `menu` | os rótulos dos links do menu fixo (`sobre`, `comoFunciona`, `modulos`) |
+| `abertura` | `titulo` (título grande), `subtitulo`, `botaoPrincipal` (rola até os módulos) e `botaoSecundario` (rola até "Como funciona") |
+| `sobre` | `titulo` e `texto` da seção "O que é o IF Conect" (2 a 3 linhas) |
+| `destaques` | `titulo` e a lista `itens`; cada item tem `icone`, `titulo` e `texto` |
+| `comoFunciona` | `titulo` e a lista `passos`; cada passo tem `titulo` e `texto` (a numeração é automática) |
+| `modulos` | `titulo` da seção dos cards e `tituloProximos` (grupo dos módulos com `ativo: false`) |
+| `rodape` | `titulo` dos créditos, a lista `creditos` (`rotulo` e `valor`), `instituicao` e `assinatura` |
+
+**Créditos:** substitua cada valor `PREENCHER: ...` pelos dados reais (nomes da equipe, disciplina, professora e ano).
+Para acrescentar uma linha, copie um item da lista, por exemplo `{ "rotulo": "Orientação", "valor": "Nome" }`;
+para tirar, apague o item.
+
+**Destaques e passos:** dá para acrescentar ou remover itens. A grade dos destaques se ajusta sozinha
+(4 colunas no computador, 2 no tablet e 1 no celular).
+
+Cuidados: use aspas duplas, separe os itens por vírgula e não deixe vírgula depois do último item.
+Se o arquivo ficar inválido, os textos não aparecem (os módulos continuam funcionando). Para conferir antes do commit,
+cole o conteúdo em um validador de JSON ou rode `node -e "JSON.parse(require('fs').readFileSync('conteudo.json','utf8'))"`.
 
 ## Incluir um módulo novo
 
@@ -19,7 +50,7 @@ Edite o `modulos.json` e acrescente um item à lista `modulos` (`servicosBase` l
 | `id` | identificador único, sem espaços nem acentos |
 | `nome` | título do card |
 | `descricao` | texto curto abaixo do título |
-| `icone` | um desenho pronto (`formatura`, `chave`, `conversa`, `livro`, `brilho`) ou um emoji |
+| `icone` | um desenho pronto (`formatura`, `chave`, `conversa`, `livro`, `documento`, `brilho`, `prancheta`, `globo`) ou um emoji; os mesmos nomes valem para os destaques do `conteudo.json` |
 | `url` | endereço completo do módulo (abre na mesma aba) |
 | `healthUrl` | opcional: endereço `/health` do serviço. Ao abrir a página, o portal o chama em segundo plano para acordá-lo (vazio = não chama) |
 | `ativo` | `true` mostra o botão **Acessar**; `false` mostra o card menor, em "Próximos módulos", com o selo "Em breve" |
@@ -30,10 +61,16 @@ Os itens são separados por vírgula, sem vírgula depois do último. Faça o co
 
 ## Rodar localmente
 
-- **Servidor local** (lê o `modulos.json`, como no site publicado): `py -m http.server 8000` (Windows) ou `python3 -m http.server 8000` e abra <http://localhost:8000>.
-- **Duplo clique no `index.html`**: o navegador bloqueia a leitura do `modulos.json` em `file://`, então o portal usa a
-  cópia `MODULOS_LOCAL`, no início do `portal.js`. Ao mudar o `modulos.json`, atualize também essa cópia se quiser ver a
-  mudança dessa forma; o site publicado não a usa.
+Sirva a pasta por HTTP: `py -m http.server 8000` (Windows) ou `python3 -m http.server 8000` e abra <http://localhost:8000>.
+Com duplo clique no `index.html` (endereço `file://`), o navegador bloqueia a leitura do `conteudo.json` e do
+`modulos.json`, e a página fica sem textos e sem cards.
+
+## Comportamento
+
+- **Menu fixo:** aparece depois que a abertura sai da tela; em telas de até 640px vira um botão de menu (hambúrguer).
+- **Animação:** as seções entram com um fade curto ao rolar. Ela fica desligada para quem ativou "reduzir movimento"
+  no sistema e não atrasa o carregamento.
+- **Capturas de tela:** a pasta `docs/screenshots/` tem o portal em 360, 768 e 1366px de largura.
 
 ## Deploy no Render
 

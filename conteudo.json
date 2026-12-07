@@ -1,0 +1,74 @@
+{
+  "menu": {
+    "sobre": "Sobre",
+    "comoFunciona": "Como funciona",
+    "modulos": "Módulos"
+  },
+  "abertura": {
+    "titulo": "Os serviços acadêmicos do campus em um só lugar",
+    "subtitulo": "Sistema Integrado do IF Sul de Minas — Campus Machado",
+    "botaoPrincipal": "Acessar os módulos",
+    "botaoSecundario": "Como funciona"
+  },
+  "sobre": {
+    "titulo": "O que é o IF Conect",
+    "texto": "O IF Conect reúne em um só lugar os serviços acadêmicos do Campus Machado, dos pedidos à secretaria à reserva de salas e à biblioteca. Você entra uma vez com seu CPF e senha e usa todos os módulos com o mesmo login, sem precisar procurar cada sistema separadamente."
+  },
+  "destaques": {
+    "titulo": "Destaques",
+    "itens": [
+      {
+        "icone": "chave",
+        "titulo": "Login único",
+        "texto": "Um só CPF e uma só senha para todos os módulos. Entrou uma vez, já pode usar os outros."
+      },
+      {
+        "icone": "prancheta",
+        "titulo": "Acompanhe suas solicitações",
+        "texto": "Veja em que etapa está cada pedido e receba a resposta pelo próprio sistema."
+      },
+      {
+        "icone": "globo",
+        "titulo": "Acesse de qualquer lugar",
+        "texto": "Funciona no navegador do computador ou do celular, sem instalar nada."
+      },
+      {
+        "icone": "brilho",
+        "titulo": "Inteligência artificial de apoio",
+        "texto": "Ajuda a preparar pareceres e a verificar documentos, agilizando a análise dos pedidos."
+      }
+    ]
+  },
+  "comoFunciona": {
+    "titulo": "Como funciona",
+    "passos": [
+      {
+        "titulo": "Escolha o módulo",
+        "texto": "Na lista de módulos, clique em Acessar no serviço de que você precisa."
+      },
+      {
+        "titulo": "Entre com CPF e senha uma única vez",
+        "texto": "O login é o mesmo para todos os módulos: você passa de um para outro sem digitar a senha de novo."
+      },
+      {
+        "titulo": "Acompanhe tudo pelo sistema",
+        "texto": "Consulte o andamento das suas solicitações e as respostas sem sair do IF Conect."
+      }
+    ]
+  },
+  "modulos": {
+    "titulo": "Módulos disponíveis",
+    "tituloProximos": "Próximos módulos"
+  },
+  "rodape": {
+    "titulo": "Créditos",
+    "creditos": [
+      { "rotulo": "Equipe", "valor": "PREENCHER: nomes da equipe, separados por vírgula" },
+      { "rotulo": "Disciplina", "valor": "PREENCHER: nome da disciplina" },
+      { "rotulo": "Professora", "valor": "PREENCHER: nome da professora" },
+      { "rotulo": "Ano", "valor": "PREENCHER: 2026" }
+    ],
+    "instituicao": "IF Sul de Minas — Campus Machado",
+    "assinatura": "IF Conect · Sistema Integrado"
+  }
+}

@@ -20,6 +20,7 @@
     --verde-floresta: #14532D;
     --verde-acao: #15803D;
     --verde-hover: #166534;
+    --verde-claro: #86EFAC;
     --menta: #DCFCE7;
     --fundo: #F0FDF4;
     --texto: #1F2937;
@@ -30,9 +31,15 @@
     --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --raio: 16px;
     --raio-peq: 10px;
+    --sombra: 0 1px 2px rgba(20, 83, 45, .06), 0 10px 24px -8px rgba(20, 83, 45, .16);
+    --altura-menu: 64px;
 }
 
 * { box-sizing: border-box; }
+
+/* Ancoras param abaixo do menu fixo */
+html { scroll-padding-top: calc(var(--altura-menu) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
     margin: 0;
@@ -45,35 +52,134 @@ body {
     color: var(--texto);
     background: var(--fundo);
 }
+main { flex: 1; }
 
 h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); line-height: 1.25; margin: 0; }
 
-/* Mesma largura e mesmas margens no topo, no conteudo e no rodape: tudo alinha na mesma linha */
-.portal-largura { width: 100%; max-width: 1128px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+/* Foco visivel: verde no fundo claro, branco nos fundos escuros (abertura e rodape) */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--verde-acao); outline-offset: 3px; border-radius: 4px; }
+.abertura :focus-visible, .rodape :focus-visible { outline-color: #fff; }
 
-/* Topo */
+/* Mesma largura e mesmas margens em todas as secoes: conteudo com no maximo 1100px */
+.portal-largura { width: 100%; max-width: calc(1100px + 3rem); margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+/* ---------- Menu fixo (aparece depois da abertura) ---------- */
+.menu {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 6px 18px -10px rgba(20, 83, 45, .3);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+}
+.menu.visivel { transform: none; visibility: visible; transition: transform .25s ease, visibility 0s; }
+.menu-barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--altura-menu); }
+.menu-marca { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; color: var(--verde-floresta); }
+.menu-marca-destaque { color: var(--verde-acao); }
+.menu-marca .selo-logo { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--borda); border-radius: var(--raio-peq); background: #fff; }
+.menu-marca .selo-logo img { display: block; width: 30px; height: 30px; }
+.menu-links { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.menu-links a { display: block; padding: .55rem .9rem; border-radius: var(--raio-peq); font-family: var(--fonte-titulo); font-size: 15px; font-weight: 600; color: var(--verde-floresta); text-decoration: none; }
+.menu-links a:hover { background: var(--menta); }
+.menu-botao { display: none; }
+.menu-botao svg { width: 24px; height: 24px; }
+.menu-botao svg path { stroke-width: 2.2; }
+.menu-botao .icone-fechar, .menu-botao[aria-expanded="true"] .icone-abrir { display: none; }
+.menu-botao[aria-expanded="true"] .icone-fechar { display: block; }
+
+/* ---------- Abertura ---------- */
 .portal-topo {
     background: linear-gradient(100deg, var(--verde-floresta) 0%, var(--verde-hover) 45%, var(--verde-if) 100%);
     border-bottom: 5px solid var(--vermelho-if);
     color: #fff;
     overflow: hidden;
 }
-.portal-topo .portal-largura { position: relative; padding-top: 3rem; padding-bottom: 3rem; }
-.portal-topo h1 { position: relative; color: #fff; font-size: clamp(2.25rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
-.portal-topo h1 span { display: block; margin-top: .4rem; font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 600; letter-spacing: 0; color: var(--menta); }
-.marca-portal { display: flex; align-items: center; gap: 1rem; }
-.marca-portal .selo-logo { display: grid; place-items: center; width: 72px; height: 72px; flex-shrink: 0; border-radius: 18px; background: #fff; }
-.marca-portal .selo-logo img { display: block; width: 58px; height: 58px; }
-.portal-topo h1 .marca-nome { display: inline; margin: 0; color: #fff; font-family: var(--fonte-titulo); font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
-.portal-topo h1 .marca-nome span { display: inline; margin: 0; font-size: inherit; font-weight: inherit; color: #86EFAC; }
-.portal-sub { position: relative; margin: .9rem 0 0; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 600; color: var(--menta); overflow-wrap: anywhere; }
-.portal-intro { position: relative; margin: 1rem 0 0; font-size: 1.0625rem; color: rgba(255, 255, 255, .9); }
+.abertura { display: flex; align-items: center; min-height: 80vh; }
+.abertura .portal-largura { position: relative; padding-top: 4rem; padding-bottom: 4rem; }
 .portal-arte { position: absolute; right: 1.5rem; top: 50%; width: 374px; transform: translateY(-50%); }
 
-/* Conteudo */
-.portal-conteudo { flex: 1; padding-top: 2.25rem; padding-bottom: 3rem; }
-.grupo + .grupo { margin-top: 2.25rem; }
-.grupo h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; }
+.marca-portal { position: relative; display: flex; align-items: center; gap: 1.1rem; margin: 0; }
+.marca-portal .selo-logo { display: grid; place-items: center; width: 92px; height: 92px; flex-shrink: 0; border-radius: 22px; background: #fff; }
+.marca-portal .selo-logo img { display: block; width: 74px; height: 74px; }
+.marca-nome { font-family: var(--fonte-titulo); font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -.01em; color: #fff; }
+.marca-nome span { color: var(--verde-claro); }
+
+.abertura h1 {
+    position: relative;
+    max-width: 640px;
+    margin-top: 2.25rem;
+    font-size: clamp(1.75rem, 4.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    color: #fff;
+    text-wrap: balance;
+}
+.portal-sub { position: relative; max-width: 640px; margin: 1rem 0 0; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 600; color: var(--menta); }
+
+.abertura-acoes { position: relative; display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 2.25rem; }
+.cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: .7rem 1.5rem;
+    border: 2px solid #fff; border-radius: var(--raio-peq);
+    font-family: var(--fonte-titulo); font-size: 16px; font-weight: 700; text-decoration: none; text-align: center;
+    transition: background .18s ease, border-color .18s ease;
+}
+.cta-primario { background: #fff; color: var(--verde-floresta); }
+.cta-primario:hover { background: var(--menta); border-color: var(--menta); }
+.cta-secundario { background: transparent; color: #fff; }
+.cta-secundario:hover { background: rgba(255, 255, 255, .14); }
+
+/* ---------- Secoes ---------- */
+.secao { padding: 4.5rem 0; }
+.secao-branca { background: var(--superficie); }
+.secao-clara { background: var(--fundo); }
+.secao-titulo { font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 800; text-align: center; letter-spacing: -.01em; }
+.secao-titulo::after { content: ""; display: block; width: 48px; height: 4px; margin: .75rem auto 0; border-radius: 2px; background: var(--verde-if); }
+
+.sobre-texto { max-width: 760px; margin: 1.25rem auto 0; font-size: 1.125rem; text-align: center; color: var(--texto-sec); }
+
+/* Destaques: 4, 2 e 1 colunas */
+.destaques-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.destaque {
+    padding: 1.5rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--verde-if);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+.destaque-icone { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1rem; border-radius: var(--raio); background: var(--verde-acao); color: #fff; font-size: 1.5rem; line-height: 1; }
+.destaque-icone svg { width: 30px; height: 30px; }
+.destaque h3 { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+.destaque p { margin: .45rem 0 0; color: var(--texto-sec); }
+
+/* Como funciona: passos em linha (desktop) e empilhados (celular) */
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.passo { position: relative; padding: 0 .5rem; text-align: center; }
+.passo-numero {
+    position: relative; z-index: 1;
+    display: grid; place-items: center;
+    width: 56px; height: 56px; margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--verde-acao); color: #fff;
+    font-family: var(--fonte-titulo); font-size: 1.375rem; font-weight: 800;
+    box-shadow: 0 0 0 6px var(--menta);
+}
+/* Linha tracejada ligando um passo ao proximo */
+.passo:not(:last-child)::after {
+    content: ""; position: absolute; top: 27px; left: calc(50% + 44px);
+    width: calc(100% + 2rem - 88px);
+    border-top: 2px dashed var(--verde-claro);
+}
+.passo h3 { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+.passo p { margin: .45rem auto 0; max-width: 320px; color: var(--texto-sec); }
+
+/* Modulos */
+.modulos-lista { margin-top: 2.5rem; }
+.grupo { margin-top: 2.5rem; }
+.grupo-titulo { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; text-align: center; }
 .portal-grade { display: grid; gap: 1.25rem; }
 .portal-grade.ativos { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; }
 .portal-grade.ativos > .modulo { flex: 0 0 calc((100% - 2.5rem) / 3); min-width: 0; }
@@ -91,7 +197,7 @@ h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-floresta); lin
     border: 1px solid var(--borda);
     border-top: 4px solid var(--verde-if);
     border-radius: var(--raio);
-    box-shadow: 0 1px 2px rgba(20, 83, 45, .06), 0 10px 24px -8px rgba(20, 83, 45, .16);
+    box-shadow: var(--sombra);
     transition: transform .18s ease, box-shadow .18s ease;
 }
 .modulo > :not(.modulo-icone) { grid-column: 2; }
@@ -135,28 +241,82 @@ svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: 
 .modulo.inativo .modulo-icone svg { width: 26px; height: 26px; }
 .selo-breve { justify-self: start; padding: .15rem .65rem; border-radius: 999px; background: #E5E7EB; color: #374151; font-size: 12px; font-weight: 600; }
 
-.rodape { padding: 1.25rem 0; background: var(--verde-floresta); color: rgba(255, 255, 255, .85); font-size: 14px; }
+/* ---------- Rodape ---------- */
+.rodape { padding: 2.75rem 0 1.5rem; background: var(--verde-floresta); color: rgba(255, 255, 255, .88); font-size: 14px; }
+.rodape p { margin: 0; }
+.rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 3rem; }
+.rodape-marca { font-family: var(--fonte-titulo); font-size: 1.375rem; font-weight: 700; color: #fff; }
+.rodape-marca span { color: var(--verde-claro); }
+.rodape-instituicao { margin-top: .35rem !important; }
+.rodape-creditos { flex: 0 1 520px; min-width: 0; }
+.rodape h2 { margin-bottom: .75rem; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.creditos { margin: 0; }
+.creditos > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .2rem 0; }
+.creditos dt { font-weight: 600; color: #fff; }
+.creditos dd { margin: 0; overflow-wrap: anywhere; }
+.rodape-base { margin-top: 2rem !important; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .18); color: rgba(255, 255, 255, .75); }
 
-@media (max-width: 1000px) { .portal-grade.ativos > .modulo { flex-basis: calc((100% - 1.25rem) / 2); } }
-@media (max-width: 900px) { .portal-arte { right: -120px; opacity: .6; } }
+/* ---------- Entrada das secoes ao rolar (so com .js-anima, ligada no <head>) ---------- */
+/* O movimento fica no conteudo interno, nao na secao: assim a ancora (#modulos etc.) nao muda de lugar */
+.js-anima .revelar > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.js-anima .revelar.visivel > * { opacity: 1; transform: none; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+    .portal-grade.ativos > .modulo { flex-basis: calc((100% - 1.25rem) / 2); }
+    .destaques-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) { .portal-arte { right: -140px; opacity: .5; } }
+@media (max-width: 640px) {
+    .menu-botao {
+        display: grid; place-items: center;
+        width: 44px; height: 44px;
+        border: 1px solid var(--borda); border-radius: var(--raio-peq);
+        background: #fff; color: var(--verde-floresta); cursor: pointer;
+    }
+    .menu-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        padding: .5rem 1rem 1rem;
+        background: #fff;
+        border-bottom: 1px solid var(--borda);
+        box-shadow: 0 12px 20px -12px rgba(20, 83, 45, .35);
+    }
+    .menu-links.aberto { display: flex; }
+    .menu-links a { padding: .8rem .75rem; font-size: 16px; }
+
+    .passos { grid-template-columns: 1fr; gap: 1.75rem; }
+    .passo { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 1rem; padding: 0; text-align: left; }
+    .passo-numero { grid-row: 1 / span 2; margin: 0; }
+    .passo p { margin: .3rem 0 0; max-width: none; }
+    .passo:not(:last-child)::after { top: 68px; left: 27px; width: 0; height: calc(100% + 1.75rem - 80px); border-top: 0; border-left: 2px dashed var(--verde-claro); }
+}
 @media (max-width: 600px) {
     .portal-largura { padding-left: 1rem; padding-right: 1rem; }
-    .portal-topo .portal-largura { padding-top: 2rem; padding-bottom: 2rem; }
     .portal-topo { background: linear-gradient(100deg, var(--verde-floresta), var(--verde-acao)); }
     .portal-arte { display: none; }
-    .portal-conteudo { padding-top: 1.75rem; padding-bottom: 2rem; }
+    .abertura .portal-largura { padding-top: 3rem; padding-bottom: 3rem; }
+    .marca-portal { gap: .85rem; }
+    .marca-portal .selo-logo { width: 64px; height: 64px; border-radius: 16px; }
+    .marca-portal .selo-logo img { width: 50px; height: 50px; }
+    .marca-nome { font-size: 40px; }
+    .abertura h1 { margin-top: 1.75rem; }
+    .portal-sub { font-size: 16px; }
+    .abertura-acoes .cta { flex: 1 1 100%; }
+
+    .secao { padding: 3.25rem 0; }
+    .destaques-grade, .passos, .modulos-lista { margin-top: 2rem; }
     .portal-grade { gap: 1rem; }
     .portal-grade.ativos > .modulo { flex-basis: 100%; }
-    .marca-portal .selo-logo { width: 56px; height: 56px; border-radius: 14px; }
-    .marca-portal .selo-logo img { width: 44px; height: 44px; }
-    .portal-topo h1 .marca-nome { font-size: 32px; }
-    .portal-sub { font-size: 16px; }
     .modulo { column-gap: 1rem; padding: 1.25rem; }
     .modulo h3 { font-size: 1.125rem; }
     .modulo-icone { width: 52px; height: 52px; border-radius: var(--raio-peq); }
     .modulo-icone svg { width: 28px; height: 28px; }
 }
+@media (max-width: 560px) { .destaques-grade { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
-    .modulo, .btn, .btn svg { transition: none; }
+    .modulo, .btn, .btn svg, .cta, .menu, .menu.visivel { transition: none; }
     .modulo:not(.inativo):hover, .modulo:hover .btn svg { transform: none; }
+    .js-anima .revelar > * { opacity: 1; transform: none; transition: none; }
 }

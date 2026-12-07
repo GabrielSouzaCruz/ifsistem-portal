@@ -1,7 +1,8 @@
 'use strict';
 
-/* Portal publico: monta os cards a partir de modulos.json (fonte unica). Modulo inativo vira card sem link.
- * Para testar localmente, sirva a pasta por HTTP (ex.: npx serve), pois file:// bloqueia o fetch. */
+/* Portal publico. Textos da apresentacao: conteudo.json (elementos com data-texto e listas montadas aqui).
+ * Cards: modulos.json (fonte unica). Modulo inativo vira card sem link.
+ * Para testar localmente, sirva a pasta por HTTP (ex.: py -m http.server), pois file:// bloqueia o fetch. */
 
 /* Desenhos disponiveis para o campo "icone" (traco 24x24). Qualquer outro texto, como um emoji, e mostrado como esta. */
 const ICONES = {
@@ -10,7 +11,9 @@ const ICONES = {
     conversa: ['M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z', 'M7.5 9.5h9', 'M7.5 13h5.5'],
     livro: ['M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2Z', 'M12 6.5v13'],
     documento: ['M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z', 'M14 3v5h5', 'M8.5 13h7', 'M8.5 16.5h7'],
-    brilho: ['M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z', 'M19 16v5', 'M16.5 18.5h5']
+    brilho: ['M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9L11 4Z', 'M19 16v5', 'M16.5 18.5h5'],
+    prancheta: ['M9 4.5H7a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2', 'M9 3h6v3H9V3Z', 'M9 13.5l2 2 4-4.5'],
+    globo: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z', 'M3 12h18', 'M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z']
 };
 
 function el(tag, classe, texto) {
@@ -32,13 +35,88 @@ function svg(tracos) {
     return s;
 }
 
-function icone(nome) {
+function icone(nome, classe = 'modulo-icone') {
     const desenho = Object.hasOwn(ICONES, nome) ? ICONES[nome] : null;
-    const i = el('span', 'modulo-icone', desenho ? null : nome || '');
+    const i = el('span', classe, desenho ? null : nome || '');
     i.setAttribute('aria-hidden', 'true');
     if (desenho) i.appendChild(svg(desenho));
     return i;
 }
+
+/* ---------- Menu fixo: aparece depois da abertura; hamburguer no celular ---------- */
+
+const menu = document.getElementById('menu');
+const menuBotao = menu.querySelector('.menu-botao');
+const menuLinks = document.getElementById('menu-links');
+
+function abrirMenu(abrir) {
+    menuBotao.setAttribute('aria-expanded', String(abrir));
+    menuLinks.classList.toggle('aberto', abrir);
+}
+menuBotao.addEventListener('click', () => abrirMenu(menuBotao.getAttribute('aria-expanded') !== 'true'));
+menuLinks.addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuLinks.classList.contains('aberto')) {
+        abrirMenu(false);
+        menuBotao.focus();
+    }
+});
+
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+        menu.classList.toggle('visivel', !e.isIntersecting);
+        if (e.isIntersecting) abrirMenu(false);
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe(document.getElementById('topo'));
+} else {
+    menu.classList.add('visivel');
+}
+
+/* Entrada das secoes ao rolar: so quando o <head> ligou .js-anima (suporte + sem prefers-reduced-motion) */
+if (document.documentElement.classList.contains('js-anima')) {
+    const revelar = new IntersectionObserver(entradas => entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visivel');
+        revelar.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.revelar').forEach(s => revelar.observe(s));
+}
+
+/* ---------- Textos da apresentacao (conteudo.json) ---------- */
+
+let conteudo = null;
+
+/* Le "a.b.c" dentro do objeto; undefined se o caminho nao existir */
+const ler = (obj, caminho) => caminho.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+
+function preencherLista(id, itens, fazer) {
+    const alvo = document.getElementById(id);
+    if (alvo && Array.isArray(itens)) alvo.replaceChildren(...itens.map(fazer));
+}
+
+function aplicarConteudo(c) {
+    conteudo = c;
+    document.querySelectorAll('[data-texto]').forEach(e => {
+        const v = ler(c, e.dataset.texto);
+        if (typeof v === 'string') e.textContent = v;
+    });
+    preencherLista('destaques-lista', ler(c, 'destaques.itens'), d => {
+        const li = el('li', 'destaque');
+        li.append(icone(d.icone, 'destaque-icone'), el('h3', null, d.titulo), el('p', null, d.texto));
+        return li;
+    });
+    preencherLista('passos-lista', ler(c, 'comoFunciona.passos'), (p, i) => {
+        const li = el('li', 'passo');
+        li.append(el('span', 'passo-numero', String(i + 1)), el('h3', null, p.titulo), el('p', null, p.texto));
+        return li;
+    });
+    preencherLista('creditos-lista', ler(c, 'rodape.creditos'), item => {
+        const linha = el('div');
+        linha.append(el('dt', null, item.rotulo), el('dd', null, item.valor));
+        return linha;
+    });
+}
+
+/* ---------- Pre-aquecimento dos servicos ---------- */
 
 const LIMITE_MS = 4 * 60 * 1000;
 const INTERVALO_MS = 15000;
@@ -57,6 +135,8 @@ function aquecer(url) {
     };
     tentar();
 }
+
+/* ---------- Cards dos modulos (modulos.json) ---------- */
 
 const disponivel = m => Boolean(m.ativo && m.url);
 
@@ -77,23 +157,29 @@ function card(m) {
     return c;
 }
 
-function grupo(titulo, classe, lista) {
+/* Sem titulo: so a grade (o titulo "Modulos disponiveis" e o da propria secao). Com titulo: grupo com h2 proprio. */
+function grupo(chaveTitulo, padrao, classe, lista) {
     if (!lista.length) return [];
-    const s = el('section', 'grupo');
     const g = el('div', 'portal-grade ' + classe);
     g.append(...lista.map(card));
-    s.append(el('h2', null, titulo), g);
+    if (!chaveTitulo) return [g];
+    const s = el('section', 'grupo');
+    const h = el('h2', 'grupo-titulo', (conteudo && ler(conteudo, chaveTitulo)) || padrao);
+    h.dataset.texto = chaveTitulo;
+    s.append(h, g);
     return [s];
 }
 
-function carregar() {
-    return fetch('modulos.json', { cache: 'no-cache' }).then(r => {
+function carregar(arquivo) {
+    return fetch(arquivo, { cache: 'no-cache' }).then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
     });
 }
 
-carregar()
+carregar('conteudo.json').then(aplicarConteudo).catch(() => { /* sem textos: os modulos continuam funcionando */ });
+
+carregar('modulos.json')
     .then(dados => {
         const lista = Array.isArray(dados) ? dados : dados.modulos || [];
         const base = Array.isArray(dados) ? [] : dados.servicosBase || [];
@@ -101,9 +187,9 @@ carregar()
         lista.filter(disponivel).forEach(m => aquecer(m.healthUrl));
         return lista;
     })
-    .then(lista => document.getElementById('modulos').replaceChildren(
-        ...grupo('Módulos disponíveis', 'ativos', lista.filter(disponivel)),
-        ...grupo('Próximos módulos', 'proximos', lista.filter(m => !disponivel(m)))))
+    .then(lista => document.getElementById('modulos-lista').replaceChildren(
+        ...grupo(null, '', 'ativos', lista.filter(disponivel)),
+        ...grupo('modulos.tituloProximos', 'Próximos módulos', 'proximos', lista.filter(m => !disponivel(m)))))
     .catch(() => {
-        document.getElementById('modulos').textContent = 'Não foi possível carregar os módulos. Recarregue a página.';
+        document.getElementById('modulos-lista').textContent = 'Não foi possível carregar os módulos. Recarregue a página.';
     });
