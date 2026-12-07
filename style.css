@@ -32,14 +32,18 @@
     --raio: 16px;
     --raio-peq: 10px;
     --sombra: 0 1px 2px rgba(20, 83, 45, .06), 0 10px 24px -8px rgba(20, 83, 45, .16);
-    --altura-menu: 64px;
+    --altura-barra: 64px;
+    /* Altura real do menu fixo (barra + borda). O portal.js mede o menu e atualiza este valor */
+    --altura-menu: 65px;
 }
 
 * { box-sizing: border-box; }
 
-/* Ancoras param abaixo do menu fixo */
-html { scroll-padding-top: calc(var(--altura-menu) + 12px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Ancoras param com a secao 16px abaixo do menu fixo */
+#sobre, #como-funciona, #modulos { scroll-margin-top: calc(var(--altura-menu) + 16px); }
+/* Secao recebe foco ao chegar pela ancora (leitor de tela continua dali), sem contorno na secao inteira */
+.secao:focus { outline: none; }
 
 body {
     margin: 0;
@@ -74,7 +78,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--verde-acao); ou
     transition: transform .25s ease, visibility 0s linear .25s;
 }
 .menu.visivel { transform: none; visibility: visible; transition: transform .25s ease, visibility 0s; }
-.menu-barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--altura-menu); }
+.menu-barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--altura-barra); }
 .menu-marca { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; color: var(--verde-floresta); }
 .menu-marca-destaque { color: var(--verde-acao); }
 .menu-marca .selo-logo { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--borda); border-radius: var(--raio-peq); background: #fff; }

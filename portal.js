@@ -71,6 +71,75 @@ if ('IntersectionObserver' in window) {
     menu.classList.add('visivel');
 }
 
+/* ---------- Rolagem ate as ancoras ---------- */
+
+const raiz = document.documentElement;
+const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* --altura-menu acompanha a altura real do menu; o scroll-margin-top das secoes usa essa variavel */
+function medirMenu() { raiz.style.setProperty('--altura-menu', menu.offsetHeight + 'px'); }
+medirMenu();
+if ('ResizeObserver' in window) new ResizeObserver(medirMenu).observe(menu);
+else addEventListener('resize', medirMenu);
+
+/* scrollIntoView (que respeita o scroll-margin) calcula o destino uma vez, na partida. Se a pagina mudar de altura
+ * no caminho (fonte terminando de carregar, textos do conteudo.json chegando), o destino fica velho. Por isso,
+ * enquanto ha um alvo, cada mudanca de layout refaz o scrollIntoView, e ao fim da rolagem confere onde parou.
+ * Qualquer acao do usuario (roda, toque, tecla) cancela a correcao. */
+let alvo = null;
+let limiteAlvo = 0;
+let fimRolagem = 0;
+
+function rolarAte(secao) {
+    alvo = secao;
+    limiteAlvo = Date.now() + 10000;
+    secao.scrollIntoView({ behavior: menosMovimento.matches ? 'auto' : 'smooth', block: 'start' });
+    aguardarFim();
+}
+
+function aguardarFim() {
+    clearTimeout(fimRolagem);
+    fimRolagem = setTimeout(conferirParada, 180);
+}
+
+function conferirParada() {
+    if (!alvo) return;
+    const margem = parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0;
+    const fora = Math.abs(alvo.getBoundingClientRect().top - margem) > 2;
+    const noFim = scrollY >= raiz.scrollHeight - innerHeight - 1; // pagina acabou: nao da para descer mais
+    if (fora && !noFim && Date.now() < limiteAlvo) rolarAte(alvo);
+    else alvo = null;
+}
+
+function realinhar() {
+    if (alvo && Date.now() < limiteAlvo) alvo.scrollIntoView({ behavior: menosMovimento.matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+addEventListener('scroll', () => { if (alvo) aguardarFim(); }, { passive: true });
+['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { alvo = null; }, { passive: true }));
+if ('ResizeObserver' in window) new ResizeObserver(realinhar).observe(document.body);
+if (document.fonts) document.fonts.ready.then(realinhar);
+
+document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const secao = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!secao) return;
+    e.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    if (secao.matches('section')) {
+        secao.setAttribute('tabindex', '-1');
+        secao.focus({ preventScroll: true });
+    }
+    rolarAte(secao);
+});
+
+/* Entrou com #ancora no endereco: alinha de novo quando os textos e as fontes chegarem */
+if (location.hash) {
+    const inicial = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (inicial) { alvo = inicial; limiteAlvo = Date.now() + 10000; }
+}
+
 /* Entrada das secoes ao rolar: so quando o <head> ligou .js-anima (suporte + sem prefers-reduced-motion) */
 if (document.documentElement.classList.contains('js-anima')) {
     const revelar = new IntersectionObserver(entradas => entradas.forEach(e => {
