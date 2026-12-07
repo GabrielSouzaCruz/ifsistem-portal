@@ -61,14 +61,11 @@
     "tituloProximos": "Próximos módulos"
   },
   "rodape": {
-    "titulo": "Créditos",
     "creditos": [
-      { "rotulo": "Equipe", "valor": "PREENCHER: nomes da equipe, separados por vírgula" },
-      { "rotulo": "Disciplina", "valor": "PREENCHER: nome da disciplina" },
-      { "rotulo": "Professora", "valor": "PREENCHER: nome da professora" },
-      { "rotulo": "Ano", "valor": "PREENCHER: 2026" }
+      "Projeto desenvolvido pelos alunos do 6º período de Sistemas de Informação",
+      "Disciplina de Arquitetura Organizacional · 2026",
+      "IF Sul de Minas — Campus Machado"
     ],
-    "instituicao": "IF Sul de Minas — Campus Machado",
     "assinatura": "IF Conect · Sistema Integrado"
   }
 }

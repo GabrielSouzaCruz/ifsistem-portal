@@ -157,7 +157,7 @@ let conteudo = null;
 /* Le "a.b.c" dentro do objeto; undefined se o caminho nao existir */
 const ler = (obj, caminho) => caminho.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 
-function preencherLista(id, itens, fazer) {
+function montarLista(id, itens, fazer) {
     const alvo = document.getElementById(id);
     if (alvo && Array.isArray(itens)) alvo.replaceChildren(...itens.map(fazer));
 }
@@ -168,21 +168,20 @@ function aplicarConteudo(c) {
         const v = ler(c, e.dataset.texto);
         if (typeof v === 'string') e.textContent = v;
     });
-    preencherLista('destaques-lista', ler(c, 'destaques.itens'), d => {
+    montarLista('destaques-lista', ler(c, 'destaques.itens'), d => {
         const li = el('li', 'destaque');
         li.append(icone(d.icone, 'destaque-icone'), el('h3', null, d.titulo), el('p', null, d.texto));
         return li;
     });
-    preencherLista('passos-lista', ler(c, 'comoFunciona.passos'), (p, i) => {
+    montarLista('passos-lista', ler(c, 'comoFunciona.passos'), (p, i) => {
         const li = el('li', 'passo');
         li.append(el('span', 'passo-numero', String(i + 1)), el('h3', null, p.titulo), el('p', null, p.texto));
         return li;
     });
-    preencherLista('creditos-lista', ler(c, 'rodape.creditos'), item => {
-        const linha = el('div');
-        linha.append(el('dt', null, item.rotulo), el('dd', null, item.valor));
-        return linha;
-    });
+    /* Uma linha por texto; linhas vazias sao ignoradas para nao sobrar espaco no rodape */
+    const creditos = ler(c, 'rodape.creditos');
+    montarLista('creditos-lista', Array.isArray(creditos) ? creditos.filter(t => typeof t === 'string' && t.trim()) : null,
+        t => el('p', null, t));
 }
 
 /* ---------- Pre-aquecimento dos servicos ---------- */

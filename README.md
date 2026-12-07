@@ -21,18 +21,17 @@ Troque o texto entre aspas e mantenha os nomes dos campos, à esquerda dos dois-
 | `destaques` | `titulo` e a lista `itens`; cada item tem `icone`, `titulo` e `texto` |
 | `comoFunciona` | `titulo` e a lista `passos`; cada passo tem `titulo` e `texto` (a numeração é automática) |
 | `modulos` | `titulo` da seção dos cards e `tituloProximos` (grupo dos módulos com `ativo: false`) |
-| `rodape` | `titulo` dos créditos, a lista `creditos` (`rotulo` e `valor`), `instituicao` e `assinatura` |
+| `rodape` | a lista `creditos` (uma linha de texto por item) e a `assinatura` (linha final do rodapé) |
 
-**Créditos:** substitua cada valor `PREENCHER: ...` pelos dados reais (nomes da equipe, disciplina, professora e ano).
-Para acrescentar uma linha, copie um item da lista, por exemplo `{ "rotulo": "Orientação", "valor": "Nome" }`;
-para tirar, apague o item.
+**Créditos:** cada texto da lista `creditos` vira uma linha do rodapé, na mesma ordem (a primeira aparece em destaque).
+Para acrescentar uma linha, inclua outro texto entre aspas na lista; para tirar, apague o item. Textos vazios são ignorados.
 
 **Destaques e passos:** dá para acrescentar ou remover itens. A grade dos destaques se ajusta sozinha
 (4 colunas no computador, 2 no tablet e 1 no celular).
 
 Cuidados: use aspas duplas, separe os itens por vírgula e não deixe vírgula depois do último item.
 Se o arquivo ficar inválido, os textos não aparecem (os módulos continuam funcionando). Para conferir antes do commit,
-cole o conteúdo em um validador de JSON ou rode `node -e "JSON.parse(require('fs').readFileSync('conteudo.json','utf8'))"`.
+rode no PowerShell `Get-Content conteudo.json -Raw | ConvertFrom-Json` (sem erro = JSON válido) ou cole o conteúdo em um validador de JSON.
 
 ## Incluir um módulo novo
 
